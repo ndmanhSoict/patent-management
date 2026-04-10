@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm audit:*)",
+      "Bash(node --check app.js)",
+      "Bash(node --check src/controllers/authController.js)",
+      "Bash(node --check src/controllers/patentController.js)",
+      "Bash(node --check src/middleware/upload.js)",
+      "Bash(npm run:*)",
+      "Bash(./node_modules/.bin/vite build:*)",
+      "Bash(node_modules/.bin/vite.cmd build:*)"
+    ]
+  }
+}

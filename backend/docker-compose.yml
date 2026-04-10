@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: patent_backend_app
+    ports:
+      - "5000:5000"
+    environment:
+      # Cấu hình đè lên file .env để kết nối với container DB
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=patent_management
+      - DB_USER=root
+      - DB_PASS=secret123
+      - UPLOAD_DIR=uploads
+    volumes:
+      # Đồng bộ code từ máy thật vào container để sửa code nhận ngay (Hot-reload)
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: patent_database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: secret123
+      MYSQL_DATABASE: patent_management
+    ports:
+      - "3307:3307"
+    volumes:
+      # Lưu trữ dữ liệu MySQL vĩnh viễn, không bị mất khi tắt Docker
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:
+  
